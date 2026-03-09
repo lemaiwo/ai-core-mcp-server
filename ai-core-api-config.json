@@ -1,0 +1,180 @@
+{
+  "server": {
+    "name": "ai-core-mcp-server",
+    "version": "1.0.0",
+    "description": "MCP server for SAP AI Core REST APIs"
+  },
+  "apis": [
+    {
+      "name": "ai-core-lm",
+      "destination": "AI_CORE",
+      "pathPrefix": "/v2/lm",
+      "csrfProtected": false,
+      "entitySets": [
+        {
+          "entitySet": "Scenarios",
+          "urlPath": "scenarios",
+          "description": "AI scenarios — logical groupings of executables (workflow and serving templates) that define a machine learning use case",
+          "category": "scenario-management",
+          "keys": [{ "name": "scenarioId", "type": "string" }],
+          "operations": { "list": true, "get": true, "create": false, "update": false, "delete": false }
+        },
+        {
+          "entitySet": "ScenarioVersions",
+          "urlPath": "scenarios/{scenarioId}/versions",
+          "description": "versions of a scenario, derived from the executable versions registered under it",
+          "category": "scenario-management",
+          "keys": [{ "name": "scenarioId", "type": "string" }],
+          "operations": { "list": true, "get": false, "create": false, "update": false, "delete": false }
+        },
+        {
+          "entitySet": "Executables",
+          "urlPath": "scenarios/{scenarioId}/executables",
+          "description": "executables (workflow templates for training, serving templates for inference) registered under a scenario",
+          "category": "scenario-management",
+          "keys": [
+            { "name": "scenarioId", "type": "string" },
+            { "name": "executableId", "type": "string" }
+          ],
+          "operations": { "list": true, "get": true, "create": false, "update": false, "delete": false }
+        },
+        {
+          "entitySet": "Models",
+          "urlPath": "scenarios/{scenarioId}/models",
+          "description": "models available in a scenario (used in the generative AI hub global scenario for LLM model listing)",
+          "category": "scenario-management",
+          "keys": [{ "name": "scenarioId", "type": "string" }],
+          "operations": { "list": true, "get": false, "create": false, "update": false, "delete": false }
+        },
+        {
+          "entitySet": "Configurations",
+          "urlPath": "configurations",
+          "description": "configurations — parameter sets that bind a scenario and executable to specific input artifacts and hyperparameters for execution or deployment",
+          "category": "configuration",
+          "keys": [{ "name": "configurationId", "type": "string" }],
+          "operations": { "list": true, "get": true, "create": true, "update": false, "delete": false }
+        },
+        {
+          "entitySet": "Executions",
+          "urlPath": "executions",
+          "description": "executions — training or batch inference runs created from a configuration, tracked through lifecycle states (pending, running, completed, dead, stopped)",
+          "category": "execution",
+          "keys": [{ "name": "executionId", "type": "string" }],
+          "operations": { "list": true, "get": true, "create": true, "update": true, "delete": true }
+        },
+        {
+          "entitySet": "Deployments",
+          "urlPath": "deployments",
+          "description": "deployments — running model-serving instances created from a configuration, providing real-time inference endpoints",
+          "category": "deployment",
+          "keys": [{ "name": "deploymentId", "type": "string" }],
+          "operations": { "list": true, "get": true, "create": true, "update": true, "delete": true }
+        },
+        {
+          "entitySet": "Artifacts",
+          "urlPath": "artifacts",
+          "description": "artifacts — registered references to datasets, models, or other files stored in an object store, used as inputs/outputs for executions",
+          "category": "artifact",
+          "keys": [{ "name": "artifactId", "type": "string" }],
+          "operations": { "list": true, "get": true, "create": true, "update": false, "delete": false }
+        },
+        {
+          "entitySet": "ExecutionSchedules",
+          "urlPath": "executionSchedules",
+          "description": "execution schedules — cron-based schedules that automatically create executions from a configuration at defined intervals",
+          "category": "execution",
+          "keys": [{ "name": "executionScheduleId", "type": "string" }],
+          "operations": { "list": true, "get": true, "create": true, "update": true, "delete": true }
+        },
+        {
+          "entitySet": "Metrics",
+          "urlPath": "metrics",
+          "description": "metrics — training and evaluation metrics (loss, accuracy, custom KPIs) recorded during executions for tracking and comparison",
+          "category": "metrics",
+          "keys": [],
+          "operations": { "list": true, "get": false, "create": false, "update": false, "delete": true }
+        },
+        {
+          "entitySet": "Meta",
+          "urlPath": "meta",
+          "description": "meta information — runtime capabilities, supported features, API version, and limits of this AI API implementation",
+          "category": "meta",
+          "keys": [],
+          "operations": { "list": true, "get": false, "create": false, "update": false, "delete": false }
+        },
+        {
+          "entitySet": "DatasetFiles",
+          "urlPath": "dataset/files",
+          "description": "dataset files — upload, download, and delete files in the object store for use as training data or model artifacts",
+          "category": "dataset",
+          "keys": [{ "name": "path", "type": "string" }],
+          "operations": { "list": false, "get": true, "create": true, "update": false, "delete": true }
+        }
+      ]
+    },
+    {
+      "name": "ai-core-admin",
+      "destination": "AI_CORE",
+      "pathPrefix": "/v2/admin",
+      "csrfProtected": false,
+      "entitySets": [
+        {
+          "entitySet": "Repositories",
+          "urlPath": "repositories",
+          "description": "git repositories — onboarded git repos containing workflow and serving templates (YAML) that SAP AI Core synchronizes as executables",
+          "category": "administration",
+          "keys": [{ "name": "repositoryName", "type": "string" }],
+          "operations": { "list": true, "get": true, "create": true, "update": true, "delete": true }
+        },
+        {
+          "entitySet": "Applications",
+          "urlPath": "applications",
+          "description": "applications — ArgoCD applications that sync git repository content into SAP AI Core; each maps a repo revision and path to a runtime namespace",
+          "category": "administration",
+          "keys": [{ "name": "appName", "type": "string" }],
+          "operations": { "list": true, "get": true, "create": true, "update": true, "delete": true }
+        },
+        {
+          "entitySet": "DockerRegistrySecrets",
+          "urlPath": "dockerRegistrySecrets",
+          "description": "Docker registry secrets — credentials authorizing SAP AI Core to pull private container images from Docker registries",
+          "category": "administration",
+          "keys": [{ "name": "dockerRegistryName", "type": "string" }],
+          "operations": { "list": true, "get": false, "create": true, "update": true, "delete": true }
+        },
+        {
+          "entitySet": "ObjectStoreSecrets",
+          "urlPath": "objectStoreSecrets",
+          "description": "object store secrets — credentials for connecting to S3, Azure Blob, GCS, or other object stores used for artifact and dataset storage",
+          "category": "administration",
+          "keys": [{ "name": "objectStoreName", "type": "string" }],
+          "operations": { "list": true, "get": false, "create": true, "update": true, "delete": true }
+        },
+        {
+          "entitySet": "GenericSecrets",
+          "urlPath": "secrets",
+          "description": "generic secrets — key-value secrets for storing sensitive configuration (API keys, tokens) consumable in executions and deployments as env vars or volume mounts",
+          "category": "administration",
+          "keys": [{ "name": "secretName", "type": "string" }],
+          "operations": { "list": true, "get": true, "create": true, "update": true, "delete": true }
+        },
+        {
+          "entitySet": "ResourceGroups",
+          "urlPath": "resourceGroups",
+          "description": "resource groups — tenant isolation units that segregate AI assets, executions, and deployments within a single SAP AI Core instance",
+          "category": "administration",
+          "keys": [{ "name": "resourceGroupId", "type": "string" }],
+          "operations": { "list": true, "get": true, "create": true, "update": true, "delete": true }
+        },
+        {
+          "entitySet": "Services",
+          "urlPath": "services",
+          "description": "services — service broker registrations that expose AI Core capabilities as BTP service instances",
+          "category": "administration",
+          "keys": [{ "name": "serviceName", "type": "string" }],
+          "operations": { "list": true, "get": true, "create": false, "update": false, "delete": false }
+        }
+      ]
+    }
+  ]
+}

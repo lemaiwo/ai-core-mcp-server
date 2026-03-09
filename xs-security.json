@@ -1,0 +1,60 @@
+{
+  "xsappname": "ai-core-mcp-server",
+  "tenant-mode": "dedicated",
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "http://localhost:4004/oauth/callback",
+      "http://localhost:4004/**",
+      "https://*.cfapps.eu10.hana.ondemand.com/**",
+      "https://*.cfapps.eu10-004.hana.ondemand.com/**",
+      "https://*.cfapps.eu20.hana.ondemand.com/**",
+      "https://*.cfapps.*.hana.ondemand.com/**",
+      "https://claude.ai/api/mcp/auth_callback",
+      "https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect",
+      "http://localhost:3000/oauth/callback",
+      "http://localhost:6274/**",
+      "http://localhost:33418/**",
+      "cursor://anysphere.cursor-retrieval/oauth/user-test-mcp-server-local/callback"
+    ]
+  },
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.read",
+      "description": "Read SAP CPI data"
+    },
+    {
+      "name": "$XSAPPNAME.write",
+      "description": "Write/modify SAP CPI data"
+    },
+    {
+      "name": "$XSAPPNAME.admin",
+      "description": "Full admin access"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "MCPViewer",
+      "description": "View SAP CPI data via MCP server",
+      "scope-references": [
+        "$XSAPPNAME.read"
+      ]
+    },
+    {
+      "name": "MCPEditor",
+      "description": "View and modify SAP CPI data via MCP server",
+      "scope-references": [
+        "$XSAPPNAME.read",
+        "$XSAPPNAME.write"
+      ]
+    },
+    {
+      "name": "MCPAdmin",
+      "description": "Full administrative access to SAP CPI via MCP server",
+      "scope-references": [
+        "$XSAPPNAME.read",
+        "$XSAPPNAME.write",
+        "$XSAPPNAME.admin"
+      ]
+    }
+  ]
+}
